@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Halal Scanner: Barcode &amp; ECode — 50 Verified Screens</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: #0a0d12; color: #e8eef5; padding: 26px; }
+  header { max-width: 1440px; margin: 0 auto 18px; border-bottom: 1px solid #1f2937; padding-bottom: 16px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+  h1 { margin: 0; font-size: 22px; }
+  .stats { color: #8fa3b8; font-size: 14px; }
+  .stats b { color: #16e2b3; }
+  .details { margin-top: 10px; font-size: 13px; color: #9ab0c7; line-height: 1.5; }
+  .details b { color: #d8e5f3; }
+  .chips { max-width: 1440px; margin: 0 auto 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: #141c27; color: #b5c6d8; border: 1px solid #263242; border-radius: 999px; padding: 6px 12px; font-size: 12px; cursor: pointer; }
+  .chip.active { background: #16e2b3; color: #051411; border-color: #16e2b3; font-weight: 700; }
+  .grid { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+  .card { background: #121821; border: 1px solid #222d3b; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .card img { width: 100%; height: 420px; object-fit: contain; background: #070a0e; cursor: zoom-in; }
+  .meta { padding: 12px 14px; }
+  .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .badge { background: #16e2b3; color: #051411; font-weight: 700; font-size: 11px; padding: 2px 8px; border-radius: 999px; }
+  .act { color: #7e92a8; font-size: 11px; font-family: ui-monospace, monospace; }
+  .title { font-size: 14px; font-weight: 600; margin-bottom: 4px; line-height: 1.3; }
+  .via { font-size: 12px; color: #8fa3b8; }
+  #box { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.93); z-index: 99; align-items: center; justify-content: center; flex-direction: column; padding: 20px; }
+  #box img { max-width: 92vw; max-height: 86vh; border-radius: 10px; }
+  #box p { color: #cdd8e4; margin-top: 12px; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Halal Scanner: Barcode &amp; ECode (<code>com.easymt.halal.scanner.food.barcode.ecode</code>)</h1>
+    <div class="stats"><b>50</b> verified unique screens &middot; <b>4.5&#9733;</b> (1K reviews) &middot; <b>100K+</b> downloads</div>
+  </div>
+  <div class="details"><b>Build:</b> v3.0.29 (minSdk 32 / targetSdk 36) &middot; Flutter (ARM64-only) &middot; 65.08 MB &middot; 27 permissions<br/><b>SDKs:</b> AdMob / Google Ads, AppsFlyer, Firebase, Google Play Billing, ML Kit, WorkManager</div>
+</header>
+<div class="chips"><button class="chip active" onclick="filterCat('ALL', this)">All (50)</button><button class="chip" onclick="filterCat('Funnel', this)">Funnel (5)</button><button class="chip" onclick="filterCat('Home &amp; Discovery', this)">Home &amp; Discovery (7)</button><button class="chip" onclick="filterCat('Scanners', this)">Scanners (3)</button><button class="chip" onclick="filterCat('Products &amp; E-Codes', this)">Products &amp; E-Codes (12)</button><button class="chip" onclick="filterCat('Islamic Tools', this)">Islamic Tools (16)</button><button class="chip" onclick="filterCat('Lists &amp; Account', this)">Lists &amp; Account (7)</button></div>
+<div class="grid">
+        <div class="card" data-cat="Funnel">
+          <img src="screen_01.png" alt="Onboarding — Know Before You Buy" loading="lazy"
+               onclick="openBox(this.src, '#01 Onboarding — Know Before You Buy')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#01</span><span class="act">Funnel</span></div>
+            <div class="title">Onboarding — Know Before You Buy</div>
+            <div class="via">via: first launch</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Funnel">
+          <img src="screen_02.png" alt="Paywall — Yearly &amp; Weekly Trial" loading="lazy"
+               onclick="openBox(this.src, '#02 Paywall — Yearly &amp; Weekly Trial')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#02</span><span class="act">Funnel</span></div>
+            <div class="title">Paywall — Yearly &amp; Weekly Trial</div>
+            <div class="via">via: Get Started</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Funnel">
+          <img src="screen_03.png" alt="Founder Letter Soft-Upsell Dialog" loading="lazy"
+               onclick="openBox(this.src, '#03 Founder Letter Soft-Upsell Dialog')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#03</span><span class="act">Funnel</span></div>
+            <div class="title">Founder Letter Soft-Upsell Dialog</div>
+            <div class="via">via: Paywall -&gt; close (X)</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Funnel">
+          <img src="screen_04.png" alt="Create Account Prompt" loading="lazy"
+               onclick="openBox(this.src, '#04 Create Account Prompt')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#04</span><span class="act">Funnel</span></div>
+            <div class="title">Create Account Prompt</div>
+            <div class="via">via: Not today</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Home &amp; Discovery">
+          <img src="screen_05.png" alt="Home — Main Dashboard" loading="lazy"
+               onclick="openBox(this.src, '#05 Home — Main Dashboard')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#05</span><span class="act">Home &amp; Discovery</span></div>
+            <div class="title">Home — Main Dashboard</div>
+            <div class="via">via: Skip / Home tab</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Home &amp; Discovery">
+          <img src="screen_06.png" alt="Home — Scrolled (E-Codes &amp; 4.9+ Rating)" loading="lazy"
+               onclick="openBox(this.src, '#06 Home — Scrolled (E-Codes &amp; 4.9+ Rating)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#06</span><span class="act">Home &amp; Discovery</span></div>
+            <div class="title">Home — Scrolled (E-Codes &amp; 4.9+ Rating)</div>
+            <div class="via">via: Home -&gt; scroll</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Home &amp; Discovery">
+          <img src="screen_07.png" alt="Search Products &amp; Quick Chips" loading="lazy"
+               onclick="openBox(this.src, '#07 Search Products &amp; Quick Chips')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#07</span><span class="act">Home &amp; Discovery</span></div>
+            <div class="title">Search Products &amp; Quick Chips</div>
+            <div class="via">via: Home -&gt; Search</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Home &amp; Discovery">
+          <img src="screen_08.png" alt="Trending Products — Full List (Top)" loading="lazy"
+               onclick="openBox(this.src, '#08 Trending Products — Full List (Top)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#08</span><span class="act">Home &amp; Discovery</span></div>
+            <div class="title">Trending Products — Full List (Top)</div>
+            <div class="via">via: Home -&gt; See All</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Home &amp; Discovery">
+          <img src="screen_09.png" alt="Trending Products — Full List (Scrolled)" loading="lazy"
+               onclick="openBox(this.src, '#09 Trending Products — Full List (Scrolled)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#09</span><span class="act">Home &amp; Discovery</span></div>
+            <div class="title">Trending Products — Full List (Scrolled)</div>
+            <div class="via">via: Trending -&gt; scroll</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Scanners">
+          <img src="screen_10.png" alt="Scanner — Barcode Mode" loading="lazy"
+               onclick="openBox(this.src, '#10 Scanner — Barcode Mode')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#10</span><span class="act">Scanners</span></div>
+            <div class="title">Scanner — Barcode Mode</div>
+            <div class="via">via: Center Scan FAB</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Scanners">
+          <img src="screen_11.png" alt="Scanner — Ingredients Mode" loading="lazy"
+               onclick="openBox(this.src, '#11 Scanner — Ingredients Mode')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#11</span><span class="act">Scanners</span></div>
+            <div class="title">Scanner — Ingredients Mode</div>
+            <div class="via">via: Home -&gt; Ingredients</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Scanners">
+          <img src="screen_12.png" alt="Manual Barcode Entry Modal" loading="lazy"
+               onclick="openBox(this.src, '#12 Manual Barcode Entry Modal')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#12</span><span class="act">Scanners</span></div>
+            <div class="title">Manual Barcode Entry Modal</div>
+            <div class="via">via: Home -&gt; Type barcode</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Products &amp; E-Codes">
+          <img src="screen_13.png" alt="Product Detail — Halal (LU Prince)" loading="lazy"
+               onclick="openBox(this.src, '#13 Product Detail — Halal (LU Prince)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#13</span><span class="act">Products &amp; E-Codes</span></div>
+            <div class="title">Product Detail — Halal (LU Prince)</div>
+            <div class="via">via: Home -&gt; LU Prince</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Products &amp; E-Codes">
+          <img src="screen_14.png" alt="Product Detail — Halal Breakdown &amp; Alts" loading="lazy"
+               onclick="openBox(this.src, '#14 Product Detail — Halal Breakdown &amp; Alts')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#14</span><span class="act">Products &amp; E-Codes</span></div>
+            <div class="title">Product Detail — Halal Breakdown &amp; Alts</div>
+            <div class="via">via: LU Prince -&gt; scroll</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Products &amp; E-Codes">
+          <img src="screen_15.png" alt="Product Detail — Haram (Pringles)" loading="lazy"
+               onclick="openBox(this.src, '#15 Product Detail — Haram (Pringles)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#15</span><span class="act">Products &amp; E-Codes</span></div>
+            <div class="title">Product Detail — Haram (Pringles)</div>
+            <div class="via">via: Home -&gt; Pringles</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Products &amp; E-Codes">
+          <img src="screen_16.png" alt="Product Detail — Haram Breakdown &amp; Alts" loading="lazy"
+               onclick="openBox(this.src, '#16 Product Detail — Haram Breakdown &amp; Alts')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#16</span><span class="act">Products &amp; E-Codes</span></div>
+            <div class="title">Product Detail — Haram Breakdown &amp; Alts</div>
+            <div class="via">via: Pringles -&gt; scroll</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Products &amp; E-Codes">
+          <img src="screen_17.png" alt="Ingredient / E-Code Detail (E231)" loading="lazy"
+               onclick="openBox(this.src, '#17 Ingredient / E-Code Detail (E231)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#17</span><span class="act">Products &amp; E-Codes</span></div>
+            <div class="title">Ingredient / E-Code Detail (E231)</div>
+            <div class="via">via: Home -&gt; E231</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Islamic Tools">
+          <img src="screen_18.png" alt="Islamic Tools Hub" loading="lazy"
+               onclick="openBox(this.src, '#18 Islamic Tools Hub')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#18</span><span class="act">Islamic Tools</span></div>
+            <div class="title">Islamic Tools Hub</div>
+            <div class="via">via: Bottom nav: Tools</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Islamic Tools">
+          <img src="screen_19.png" alt="Prayer Times — Full Schedule" loading="lazy"
+               onclick="openBox(this.src, '#19 Prayer Times — Full Schedule')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#19</span><span class="act">Islamic Tools</span></div>
+            <div class="title">Prayer Times — Full Schedule</div>
+            <div class="via">via: Tools -&gt; Prayer Times</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Islamic Tools">
+          <img src="screen_20.png" alt="Set Your City Modal" loading="lazy"
+               onclick="openBox(this.src, '#20 Set Your City Modal')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#20</span><span class="act">Islamic Tools</span></div>
+            <div class="title">Set Your City Modal</div>
+            <div class="via">via: Tools -&gt; City pill</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Lists &amp; Account">
+          <img src="screen_21.png" alt="My Lists — Empty State" loading="lazy"
+               onclick="openBox(this.src, '#21 My Lists — Empty State')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#21</span><span class="act">Lists &amp; Account</span></div>
+            <div class="title">My Lists — Empty State</div>
+            <div class="via">via: Bottom nav: My Lists</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Lists &amp; Account">
+          <img src="screen_22.png" alt="My Lists — Login Gate" loading="lazy"
+               onclick="openBox(this.src, '#22 My Lists — Login Gate')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#22</span><span class="act">Lists &amp; Account</span></div>
+            <div class="title">My Lists — Login Gate</div>
+            <div class="via">via: My Lists -&gt; Create New List</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Lists &amp; Account">
+          <img src="screen_23.png" alt="Favorites — Login Gate" loading="lazy"
+               onclick="openBox(this.src, '#23 Favorites — Login Gate')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#23</span><span class="act">Lists &amp; Account</span></div>
+            <div class="title">Favorites — Login Gate</div>
+            <div class="via">via: Home -&gt; Heart icon</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Lists &amp; Account">
+          <img src="screen_24.png" alt="Me — Profile &amp; Settings" loading="lazy"
+               onclick="openBox(this.src, '#24 Me — Profile &amp; Settings')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#24</span><span class="act">Lists &amp; Account</span></div>
+            <div class="title">Me — Profile &amp; Settings</div>
+            <div class="via">via: Bottom nav: Me</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Lists &amp; Account">
+          <img src="screen_25.png" alt="Change Language Selector" loading="lazy"
+               onclick="openBox(this.src, '#25 Change Language Selector')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#25</span><span class="act">Lists &amp; Account</span></div>
+            <div class="title">Change Language Selector</div>
+            <div class="via">via: Me -&gt; Language</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Lists &amp; Account">
+          <img src="screen_26.png" alt="Scan History — Login Gate" loading="lazy"
+               onclick="openBox(this.src, '#26 Scan History — Login Gate')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#26</span><span class="act">Lists &amp; Account</span></div>
+            <div class="title">Scan History — Login Gate</div>
+            <div class="via">via: Me -&gt; Scan History</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Products &amp; E-Codes">
+          <img src="screen_27.png" alt="E-Codes Catalog (Halal &amp; Mushbooh)" loading="lazy"
+               onclick="openBox(this.src, '#27 E-Codes Catalog (Halal &amp; Mushbooh)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#27</span><span class="act">Products &amp; E-Codes</span></div>
+            <div class="title">E-Codes Catalog (Halal &amp; Mushbooh)</div>
+            <div class="via">via: Home -&gt; Ingredients See All</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Islamic Tools">
+          <img src="screen_28.png" alt="Tasbih Counter" loading="lazy"
+               onclick="openBox(this.src, '#28 Tasbih Counter')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#28</span><span class="act">Islamic Tools</span></div>
+            <div class="title">Tasbih Counter</div>
+            <div class="via">via: Tools -&gt; Tasbih</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Islamic Tools">
+          <img src="screen_29.png" alt="Islamic Calendar (Dual Hijri)" loading="lazy"
+               onclick="openBox(this.src, '#29 Islamic Calendar (Dual Hijri)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#29</span><span class="act">Islamic Tools</span></div>
+            <div class="title">Islamic Calendar (Dual Hijri)</div>
+            <div class="via">via: Tools -&gt; Islamic Calendar</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Islamic Tools">
+          <img src="screen_30.png" alt="99 Names of Allah (Audio Grid)" loading="lazy"
+               onclick="openBox(this.src, '#30 99 Names of Allah (Audio Grid)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#30</span><span class="act">Islamic Tools</span></div>
+            <div class="title">99 Names of Allah (Audio Grid)</div>
+            <div class="via">via: Tools -&gt; Allah Names</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Islamic Tools">
+          <img src="screen_31.png" alt="Duas Hub (Daily Life &amp; Azkar)" loading="lazy"
+               onclick="openBox(this.src, '#31 Duas Hub (Daily Life &amp; Azkar)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#31</span><span class="act">Islamic Tools</span></div>
+            <div class="title">Duas Hub (Daily Life &amp; Azkar)</div>
+            <div class="via">via: Tools -&gt; Dua</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Islamic Tools">
+          <img src="screen_32.png" alt="Dua Detail — For Thanking Allah" loading="lazy"
+               onclick="openBox(this.src, '#32 Dua Detail — For Thanking Allah')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#32</span><span class="act">Islamic Tools</span></div>
+            <div class="title">Dua Detail — For Thanking Allah</div>
+            <div class="via">via: Dua -&gt; Dua of the Day</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Products &amp; E-Codes">
+          <img src="screen_33.png" alt="Pringles — Ingredients Tab (Caseinate Haram)" loading="lazy"
+               onclick="openBox(this.src, '#33 Pringles — Ingredients Tab (Caseinate Haram)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#33</span><span class="act">Products &amp; E-Codes</span></div>
+            <div class="title">Pringles — Ingredients Tab (Caseinate Haram)</div>
+            <div class="via">via: Pringles -&gt; Ingredients (29)</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Products &amp; E-Codes">
+          <img src="screen_34.png" alt="Pringles — Ingredients Scrolled (Mushbooh)" loading="lazy"
+               onclick="openBox(this.src, '#34 Pringles — Ingredients Scrolled (Mushbooh)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#34</span><span class="act">Products &amp; E-Codes</span></div>
+            <div class="title">Pringles — Ingredients Scrolled (Mushbooh)</div>
+            <div class="via">via: Pringles Ingredients -&gt; scroll</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Products &amp; E-Codes">
+          <img src="screen_35.png" alt="LU Prince — Ingredients Tab (17 Items)" loading="lazy"
+               onclick="openBox(this.src, '#35 LU Prince — Ingredients Tab (17 Items)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#35</span><span class="act">Products &amp; E-Codes</span></div>
+            <div class="title">LU Prince — Ingredients Tab (17 Items)</div>
+            <div class="via">via: LU Prince -&gt; Ingredients (17)</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Home &amp; Discovery">
+          <img src="screen_36.png" alt="Search — Live Results (Nestle KitKat)" loading="lazy"
+               onclick="openBox(this.src, '#36 Search — Live Results (Nestle KitKat)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#36</span><span class="act">Home &amp; Discovery</span></div>
+            <div class="title">Search — Live Results (Nestle KitKat)</div>
+            <div class="via">via: Search -&gt; Nestle KitKat</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Islamic Tools">
+          <img src="screen_37.png" alt="Prayer Settings (Calc Method &amp; Asr)" loading="lazy"
+               onclick="openBox(this.src, '#37 Prayer Settings (Calc Method &amp; Asr)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#37</span><span class="act">Islamic Tools</span></div>
+            <div class="title">Prayer Settings (Calc Method &amp; Asr)</div>
+            <div class="via">via: Prayer Times -&gt; ...</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Islamic Tools">
+          <img src="screen_38.png" alt="Islamic Calendar — Hijri Date Adjustment" loading="lazy"
+               onclick="openBox(this.src, '#38 Islamic Calendar — Hijri Date Adjustment')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#38</span><span class="act">Islamic Tools</span></div>
+            <div class="title">Islamic Calendar — Hijri Date Adjustment</div>
+            <div class="via">via: Calendar -&gt; ...</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Islamic Tools">
+          <img src="screen_39.png" alt="Dua Category List (With Audio Players)" loading="lazy"
+               onclick="openBox(this.src, '#39 Dua Category List (With Audio Players)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#39</span><span class="act">Islamic Tools</span></div>
+            <div class="title">Dua Category List (With Audio Players)</div>
+            <div class="via">via: Duas -&gt; category</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Lists &amp; Account">
+          <img src="screen_40.png" alt="Me Tab — Intro Trial Banner Variant" loading="lazy"
+               onclick="openBox(this.src, '#40 Me Tab — Intro Trial Banner Variant')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#40</span><span class="act">Lists &amp; Account</span></div>
+            <div class="title">Me Tab — Intro Trial Banner Variant</div>
+            <div class="via">via: Me tab (phone A/B variant)</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Funnel">
+          <img src="screen_41.png" alt="Ad Free Paywall (BDT 150/1st mo -&gt; Yearly)" loading="lazy"
+               onclick="openBox(this.src, '#41 Ad Free Paywall (BDT 150/1st mo -&gt; Yearly)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#41</span><span class="act">Funnel</span></div>
+            <div class="title">Ad Free Paywall (BDT 150/1st mo -&gt; Yearly)</div>
+            <div class="via">via: Home -&gt; Ad Free pill</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Products &amp; E-Codes">
+          <img src="screen_42.png" alt="Ingredient Detail — Haram (Caseinate)" loading="lazy"
+               onclick="openBox(this.src, '#42 Ingredient Detail — Haram (Caseinate)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#42</span><span class="act">Products &amp; E-Codes</span></div>
+            <div class="title">Ingredient Detail — Haram (Caseinate)</div>
+            <div class="via">via: Pringles -&gt; Ingredients -&gt; Caseinate</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Products &amp; E-Codes">
+          <img src="screen_43.png" alt="Product Detail — More Menu (...)" loading="lazy"
+               onclick="openBox(this.src, '#43 Product Detail — More Menu (...)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#43</span><span class="act">Products &amp; E-Codes</span></div>
+            <div class="title">Product Detail — More Menu (...)</div>
+            <div class="via">via: Pringles -&gt; top-right ...</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Products &amp; E-Codes">
+          <img src="screen_44.png" alt="Report Issue — Login Gate Modal" loading="lazy"
+               onclick="openBox(this.src, '#44 Report Issue — Login Gate Modal')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#44</span><span class="act">Products &amp; E-Codes</span></div>
+            <div class="title">Report Issue — Login Gate Modal</div>
+            <div class="via">via: Pringles Overview -&gt; Not accurate?</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Home &amp; Discovery">
+          <img src="screen_45.png" alt="Search — Filter Sheet (Category/Brand/Country)" loading="lazy"
+               onclick="openBox(this.src, '#45 Search — Filter Sheet (Category/Brand/Country)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#45</span><span class="act">Home &amp; Discovery</span></div>
+            <div class="title">Search — Filter Sheet (Category/Brand/Country)</div>
+            <div class="via">via: Search KitKat -&gt; Filters</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Islamic Tools">
+          <img src="screen_46.png" alt="Prayer Settings — Calculation Method Picker" loading="lazy"
+               onclick="openBox(this.src, '#46 Prayer Settings — Calculation Method Picker')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#46</span><span class="act">Islamic Tools</span></div>
+            <div class="title">Prayer Settings — Calculation Method Picker</div>
+            <div class="via">via: Prayer Settings -&gt; Calculation method</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Islamic Tools">
+          <img src="screen_47.png" alt="Prayer Settings — Adjust Prayer Times" loading="lazy"
+               onclick="openBox(this.src, '#47 Prayer Settings — Adjust Prayer Times')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#47</span><span class="act">Islamic Tools</span></div>
+            <div class="title">Prayer Settings — Adjust Prayer Times</div>
+            <div class="via">via: Prayer Settings -&gt; Adjust Prayer Times</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Islamic Tools">
+          <img src="screen_48.png" alt="Islamic Calendar — Hijri Date Adjustment Modal" loading="lazy"
+               onclick="openBox(this.src, '#48 Islamic Calendar — Hijri Date Adjustment Modal')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#48</span><span class="act">Islamic Tools</span></div>
+            <div class="title">Islamic Calendar — Hijri Date Adjustment Modal</div>
+            <div class="via">via: Calendar Settings -&gt; Hijri Date Adjustment</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Islamic Tools">
+          <img src="screen_49.png" alt="99 Names of Allah — Detail (#1 Ar-Rahman)" loading="lazy"
+               onclick="openBox(this.src, '#49 99 Names of Allah — Detail (#1 Ar-Rahman)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#49</span><span class="act">Islamic Tools</span></div>
+            <div class="title">99 Names of Allah — Detail (#1 Ar-Rahman)</div>
+            <div class="via">via: Allah Names -&gt; Ar-Rahman</div>
+          </div>
+        </div>
+        <div class="card" data-cat="Islamic Tools">
+          <img src="screen_50.png" alt="Duas — Saved Duas (Empty State)" loading="lazy"
+               onclick="openBox(this.src, '#50 Duas — Saved Duas (Empty State)')" />
+          <div class="meta">
+            <div class="row"><span class="badge">#50</span><span class="act">Islamic Tools</span></div>
+            <div class="title">Duas — Saved Duas (Empty State)</div>
+            <div class="via">via: Dua -&gt; top-right Bookmark</div>
+          </div>
+        </div></div>
+<div id="box" onclick="this.style.display='none'"><img id="boxImg" /><p id="boxCap"></p></div>
+<script>
+function openBox(src, cap) {
+  document.getElementById('boxImg').src = src;
+  document.getElementById('boxCap').textContent = cap;
+  document.getElementById('box').style.display = 'flex';
+}
+function filterCat(cat, btn) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(card => {
+    card.style.display = (cat === 'ALL' || card.dataset.cat === cat) ? 'flex' : 'none';
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null
+        && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidHalalStatus(val) {
+      return val in ['Halal', 'Mushbooh', 'Haram', 'Unknown'];
+    }
+
+    function isBoundedQuery() {
+      return request.query.limit != null && request.query.limit <= 100;
+    }
+
+    // ===============================================================
+    // Entity Validators
+    // ===============================================================
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'displayName', 'email', 'languageCode', 'cityId',
+          'hijriAdjustment', 'calculationMethod', 'asrMethod',
+          'notificationsEnabled', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'displayName', 'email', 'languageCode', 'cityId',
+          'hijriAdjustment', 'calculationMethod', 'asrMethod',
+          'notificationsEnabled', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId == userId
+        && isBoundedString(data.displayName, 0, 120)
+        && isBoundedString(data.email, 0, 200)
+        && isBoundedString(data.languageCode, 2, 16)
+        && isBoundedString(data.cityId, 1, 64)
+        && data.hijriAdjustment is int
+        && data.hijriAdjustment >= -2
+        && data.hijriAdjustment <= 2
+        && isBoundedString(data.calculationMethod, 1, 40)
+        && data.asrMethod in ['Standard', 'Hanafi']
+        && data.notificationsEnabled is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFavorite(data, userId, productId) {
+      return data.keys().hasAll(['ownerId', 'productId', 'productName', 'brand', 'status', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'productId', 'productName', 'brand', 'status', 'createdAt'])
+        && data.ownerId == userId
+        && data.productId == productId
+        && isBoundedString(data.productName, 1, 160)
+        && isBoundedString(data.brand, 0, 120)
+        && isValidHalalStatus(data.status)
+        && data.createdAt == request.time;
+    }
+
+    function isValidHalalList(data, userId) {
+      return data.keys().hasAll(['ownerId', 'name', 'description', 'productIds', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'name', 'description', 'productIds', 'createdAt', 'updatedAt'])
+        && data.ownerId == userId
+        && isBoundedString(data.name, 1, 80)
+        && isBoundedString(data.description, 0, 240)
+        && data.productIds is list
+        && data.productIds.size() <= 50
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidScanRecord(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'productId', 'productName', 'brand', 'barcode',
+          'status', 'scanType', 'scannedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'productId', 'productName', 'brand', 'barcode',
+          'status', 'scanType', 'scannedAt'
+        ])
+        && data.ownerId == userId
+        && isValidId(data.productId)
+        && isBoundedString(data.productName, 1, 160)
+        && isBoundedString(data.brand, 0, 120)
+        && isBoundedString(data.barcode, 0, 64)
+        && isValidHalalStatus(data.status)
+        && data.scanType in ['barcode', 'manual', 'ingredients']
+        && data.scannedAt == request.time;
+    }
+
+    function isValidSavedDua(data, userId, duaId) {
+      return data.keys().hasAll(['ownerId', 'duaId', 'title', 'savedAt'])
+        && data.keys().hasOnly(['ownerId', 'duaId', 'title', 'savedAt'])
+        && data.ownerId == userId
+        && data.duaId == duaId
+        && isBoundedString(data.title, 1, 140)
+        && data.savedAt == request.time;
+    }
+
+    function isValidProductReport(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'productId', 'productName', 'reason', 'details', 'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'productId', 'productName', 'reason', 'details', 'status', 'createdAt'
+        ])
+        && data.ownerId == userId
+        && isValidId(data.productId)
+        && isBoundedString(data.productName, 1, 160)
+        && isBoundedString(data.reason, 1, 120)
+        && isBoundedString(data.details, 0, 600)
+        && data.status == 'Pending Review'
+        && data.createdAt == request.time;
+    }
+
+    function isValidProductSuggestion(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'barcode', 'productName', 'brand', 'category',
+          'ingredientsText', 'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'barcode', 'productName', 'brand', 'category',
+          'ingredientsText', 'status', 'createdAt'
+        ])
+        && data.ownerId == userId
+        && isBoundedString(data.barcode, 4, 64)
+        && isBoundedString(data.productName, 1, 160)
+        && isBoundedString(data.brand, 1, 120)
+        && isBoundedString(data.category, 1, 80)
+        && isBoundedString(data.ingredientsText, 0, 1500)
+        && data.status == 'Submitted'
+        && data.createdAt == request.time;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(request.resource.data, userId)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(request.resource.data, userId)
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName', 'email', 'languageCode', 'cityId', 'hijriAdjustment',
+          'calculationMethod', 'asrMethod', 'notificationsEnabled', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      match /favorites/{productId} {
+        allow get: if isValidId(userId) && isValidId(productId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && isBoundedQuery();
+        allow create: if isValidId(userId)
+          && isValidId(productId)
+          && isOwner(userId)
+          && isValidFavorite(request.resource.data, userId, productId);
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(productId) && isOwner(userId);
+      }
+
+      match /lists/{listId} {
+        allow get: if isValidId(userId) && isValidId(listId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && isBoundedQuery();
+        allow create: if isValidId(userId)
+          && isValidId(listId)
+          && isOwner(userId)
+          && isValidHalalList(request.resource.data, userId)
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(listId)
+          && isOwner(userId)
+          && isValidHalalList(request.resource.data, userId)
+          && request.resource.data.ownerId == resource.data.ownerId
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'name', 'description', 'productIds', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(listId) && isOwner(userId);
+      }
+
+      match /scanHistory/{scanId} {
+        allow get: if isValidId(userId) && isValidId(scanId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && isBoundedQuery();
+        allow create: if isValidId(userId)
+          && isValidId(scanId)
+          && isOwner(userId)
+          && isValidScanRecord(request.resource.data, userId);
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(scanId) && isOwner(userId);
+      }
+
+      match /savedDuas/{duaId} {
+        allow get: if isValidId(userId) && isValidId(duaId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && isBoundedQuery();
+        allow create: if isValidId(userId)
+          && isValidId(duaId)
+          && isOwner(userId)
+          && isValidSavedDua(request.resource.data, userId, duaId);
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(duaId) && isOwner(userId);
+      }
+
+      match /reports/{reportId} {
+        allow get: if isValidId(userId) && isValidId(reportId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && isBoundedQuery();
+        allow create: if isValidId(userId)
+          && isValidId(reportId)
+          && isOwner(userId)
+          && isValidProductReport(request.resource.data, userId);
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(reportId) && isOwner(userId);
+      }
+
+      match /suggestions/{suggestionId} {
+        allow get: if isValidId(userId) && isValidId(suggestionId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && isBoundedQuery();
+        allow create: if isValidId(userId)
+          && isValidId(suggestionId)
+          && isOwner(userId)
+          && isValidProductSuggestion(request.resource.data, userId);
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(suggestionId) && isOwner(userId);
+      }
+    }
+
+    // Global default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

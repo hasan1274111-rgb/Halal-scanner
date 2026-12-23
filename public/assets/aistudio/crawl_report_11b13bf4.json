@@ -1,0 +1,408 @@
+{
+  "package": "com.easymt.halal.scanner.food.barcode.ecode",
+  "app_name": "Halal Scanner: Barcode & ECode",
+  "developer": "Easy MT",
+  "unique_screens": 50,
+  "screens": [
+    {
+      "id": 1,
+      "file": "screen_01.png",
+      "title": "Onboarding — Know Before You Buy",
+      "category": "Funnel",
+      "activity": ".MainActivity",
+      "via": "first launch"
+    },
+    {
+      "id": 2,
+      "file": "screen_02.png",
+      "title": "Paywall — Yearly & Weekly Trial",
+      "category": "Funnel",
+      "activity": ".MainActivity",
+      "via": "Get Started"
+    },
+    {
+      "id": 3,
+      "file": "screen_03.png",
+      "title": "Founder Letter Soft-Upsell Dialog",
+      "category": "Funnel",
+      "activity": ".MainActivity",
+      "via": "Paywall -> close (X)"
+    },
+    {
+      "id": 4,
+      "file": "screen_04.png",
+      "title": "Create Account Prompt",
+      "category": "Funnel",
+      "activity": ".MainActivity",
+      "via": "Not today"
+    },
+    {
+      "id": 5,
+      "file": "screen_05.png",
+      "title": "Home — Main Dashboard",
+      "category": "Home & Discovery",
+      "activity": ".MainActivity",
+      "via": "Skip / Home tab"
+    },
+    {
+      "id": 6,
+      "file": "screen_06.png",
+      "title": "Home — Scrolled (E-Codes & 4.9+ Rating)",
+      "category": "Home & Discovery",
+      "activity": ".MainActivity",
+      "via": "Home -> scroll"
+    },
+    {
+      "id": 7,
+      "file": "screen_07.png",
+      "title": "Search Products & Quick Chips",
+      "category": "Home & Discovery",
+      "activity": ".MainActivity",
+      "via": "Home -> Search"
+    },
+    {
+      "id": 8,
+      "file": "screen_08.png",
+      "title": "Trending Products — Full List (Top)",
+      "category": "Home & Discovery",
+      "activity": ".MainActivity",
+      "via": "Home -> See All"
+    },
+    {
+      "id": 9,
+      "file": "screen_09.png",
+      "title": "Trending Products — Full List (Scrolled)",
+      "category": "Home & Discovery",
+      "activity": ".MainActivity",
+      "via": "Trending -> scroll"
+    },
+    {
+      "id": 10,
+      "file": "screen_10.png",
+      "title": "Scanner — Barcode Mode",
+      "category": "Scanners",
+      "activity": ".MainActivity",
+      "via": "Center Scan FAB"
+    },
+    {
+      "id": 11,
+      "file": "screen_11.png",
+      "title": "Scanner — Ingredients Mode",
+      "category": "Scanners",
+      "activity": ".MainActivity",
+      "via": "Home -> Ingredients"
+    },
+    {
+      "id": 12,
+      "file": "screen_12.png",
+      "title": "Manual Barcode Entry Modal",
+      "category": "Scanners",
+      "activity": ".MainActivity",
+      "via": "Home -> Type barcode"
+    },
+    {
+      "id": 13,
+      "file": "screen_13.png",
+      "title": "Product Detail — Halal (LU Prince)",
+      "category": "Products & E-Codes",
+      "activity": ".MainActivity",
+      "via": "Home -> LU Prince"
+    },
+    {
+      "id": 14,
+      "file": "screen_14.png",
+      "title": "Product Detail — Halal Breakdown & Alts",
+      "category": "Products & E-Codes",
+      "activity": ".MainActivity",
+      "via": "LU Prince -> scroll"
+    },
+    {
+      "id": 15,
+      "file": "screen_15.png",
+      "title": "Product Detail — Haram (Pringles)",
+      "category": "Products & E-Codes",
+      "activity": ".MainActivity",
+      "via": "Home -> Pringles"
+    },
+    {
+      "id": 16,
+      "file": "screen_16.png",
+      "title": "Product Detail — Haram Breakdown & Alts",
+      "category": "Products & E-Codes",
+      "activity": ".MainActivity",
+      "via": "Pringles -> scroll"
+    },
+    {
+      "id": 17,
+      "file": "screen_17.png",
+      "title": "Ingredient / E-Code Detail (E231)",
+      "category": "Products & E-Codes",
+      "activity": ".MainActivity",
+      "via": "Home -> E231"
+    },
+    {
+      "id": 18,
+      "file": "screen_18.png",
+      "title": "Islamic Tools Hub",
+      "category": "Islamic Tools",
+      "activity": ".MainActivity",
+      "via": "Bottom nav: Tools"
+    },
+    {
+      "id": 19,
+      "file": "screen_19.png",
+      "title": "Prayer Times — Full Schedule",
+      "category": "Islamic Tools",
+      "activity": ".MainActivity",
+      "via": "Tools -> Prayer Times"
+    },
+    {
+      "id": 20,
+      "file": "screen_20.png",
+      "title": "Set Your City Modal",
+      "category": "Islamic Tools",
+      "activity": ".MainActivity",
+      "via": "Tools -> City pill"
+    },
+    {
+      "id": 21,
+      "file": "screen_21.png",
+      "title": "My Lists — Empty State",
+      "category": "Lists & Account",
+      "activity": ".MainActivity",
+      "via": "Bottom nav: My Lists"
+    },
+    {
+      "id": 22,
+      "file": "screen_22.png",
+      "title": "My Lists — Login Gate",
+      "category": "Lists & Account",
+      "activity": ".MainActivity",
+      "via": "My Lists -> Create New List"
+    },
+    {
+      "id": 23,
+      "file": "screen_23.png",
+      "title": "Favorites — Login Gate",
+      "category": "Lists & Account",
+      "activity": ".MainActivity",
+      "via": "Home -> Heart icon"
+    },
+    {
+      "id": 24,
+      "file": "screen_24.png",
+      "title": "Me — Profile & Settings",
+      "category": "Lists & Account",
+      "activity": ".MainActivity",
+      "via": "Bottom nav: Me"
+    },
+    {
+      "id": 25,
+      "file": "screen_25.png",
+      "title": "Change Language Selector",
+      "category": "Lists & Account",
+      "activity": ".MainActivity",
+      "via": "Me -> Language"
+    },
+    {
+      "id": 26,
+      "file": "screen_26.png",
+      "title": "Scan History — Login Gate",
+      "category": "Lists & Account",
+      "activity": ".MainActivity",
+      "via": "Me -> Scan History"
+    },
+    {
+      "id": 27,
+      "file": "screen_27.png",
+      "title": "E-Codes Catalog (Halal & Mushbooh)",
+      "category": "Products & E-Codes",
+      "activity": ".MainActivity",
+      "via": "Home -> Ingredients See All"
+    },
+    {
+      "id": 28,
+      "file": "screen_28.png",
+      "title": "Tasbih Counter",
+      "category": "Islamic Tools",
+      "activity": ".MainActivity",
+      "via": "Tools -> Tasbih"
+    },
+    {
+      "id": 29,
+      "file": "screen_29.png",
+      "title": "Islamic Calendar (Dual Hijri)",
+      "category": "Islamic Tools",
+      "activity": ".MainActivity",
+      "via": "Tools -> Islamic Calendar"
+    },
+    {
+      "id": 30,
+      "file": "screen_30.png",
+      "title": "99 Names of Allah (Audio Grid)",
+      "category": "Islamic Tools",
+      "activity": ".MainActivity",
+      "via": "Tools -> Allah Names"
+    },
+    {
+      "id": 31,
+      "file": "screen_31.png",
+      "title": "Duas Hub (Daily Life & Azkar)",
+      "category": "Islamic Tools",
+      "activity": ".MainActivity",
+      "via": "Tools -> Dua"
+    },
+    {
+      "id": 32,
+      "file": "screen_32.png",
+      "title": "Dua Detail — For Thanking Allah",
+      "category": "Islamic Tools",
+      "activity": ".MainActivity",
+      "via": "Dua -> Dua of the Day"
+    },
+    {
+      "id": 33,
+      "file": "screen_33.png",
+      "title": "Pringles — Ingredients Tab (Caseinate Haram)",
+      "category": "Products & E-Codes",
+      "activity": ".MainActivity",
+      "via": "Pringles -> Ingredients (29)"
+    },
+    {
+      "id": 34,
+      "file": "screen_34.png",
+      "title": "Pringles — Ingredients Scrolled (Mushbooh)",
+      "category": "Products & E-Codes",
+      "activity": ".MainActivity",
+      "via": "Pringles Ingredients -> scroll"
+    },
+    {
+      "id": 35,
+      "file": "screen_35.png",
+      "title": "LU Prince — Ingredients Tab (17 Items)",
+      "category": "Products & E-Codes",
+      "activity": ".MainActivity",
+      "via": "LU Prince -> Ingredients (17)"
+    },
+    {
+      "id": 36,
+      "file": "screen_36.png",
+      "title": "Search — Live Results (Nestle KitKat)",
+      "category": "Home & Discovery",
+      "activity": ".MainActivity",
+      "via": "Search -> Nestle KitKat"
+    },
+    {
+      "id": 37,
+      "file": "screen_37.png",
+      "title": "Prayer Settings (Calc Method & Asr)",
+      "category": "Islamic Tools",
+      "activity": ".MainActivity",
+      "via": "Prayer Times -> ..."
+    },
+    {
+      "id": 38,
+      "file": "screen_38.png",
+      "title": "Islamic Calendar — Hijri Date Adjustment",
+      "category": "Islamic Tools",
+      "activity": ".MainActivity",
+      "via": "Calendar -> ..."
+    },
+    {
+      "id": 39,
+      "file": "screen_39.png",
+      "title": "Dua Category List (With Audio Players)",
+      "category": "Islamic Tools",
+      "activity": ".MainActivity",
+      "via": "Duas -> category"
+    },
+    {
+      "id": 40,
+      "file": "screen_40.png",
+      "title": "Me Tab — Intro Trial Banner Variant",
+      "category": "Lists & Account",
+      "activity": ".MainActivity",
+      "via": "Me tab (phone A/B variant)"
+    },
+    {
+      "id": 41,
+      "file": "screen_41.png",
+      "title": "Ad Free Paywall (BDT 150/1st mo -> Yearly)",
+      "category": "Funnel",
+      "activity": ".MainActivity",
+      "via": "Home -> Ad Free pill"
+    },
+    {
+      "id": 42,
+      "file": "screen_42.png",
+      "title": "Ingredient Detail — Haram (Caseinate)",
+      "category": "Products & E-Codes",
+      "activity": ".MainActivity",
+      "via": "Pringles -> Ingredients -> Caseinate"
+    },
+    {
+      "id": 43,
+      "file": "screen_43.png",
+      "title": "Product Detail — More Menu (...)",
+      "category": "Products & E-Codes",
+      "activity": ".MainActivity",
+      "via": "Pringles -> top-right ..."
+    },
+    {
+      "id": 44,
+      "file": "screen_44.png",
+      "title": "Report Issue — Login Gate Modal",
+      "category": "Products & E-Codes",
+      "activity": ".MainActivity",
+      "via": "Pringles Overview -> Not accurate?"
+    },
+    {
+      "id": 45,
+      "file": "screen_45.png",
+      "title": "Search — Filter Sheet (Category/Brand/Country)",
+      "category": "Home & Discovery",
+      "activity": ".MainActivity",
+      "via": "Search KitKat -> Filters"
+    },
+    {
+      "id": 46,
+      "file": "screen_46.png",
+      "title": "Prayer Settings — Calculation Method Picker",
+      "category": "Islamic Tools",
+      "activity": ".MainActivity",
+      "via": "Prayer Settings -> Calculation method"
+    },
+    {
+      "id": 47,
+      "file": "screen_47.png",
+      "title": "Prayer Settings — Adjust Prayer Times",
+      "category": "Islamic Tools",
+      "activity": ".MainActivity",
+      "via": "Prayer Settings -> Adjust Prayer Times"
+    },
+    {
+      "id": 48,
+      "file": "screen_48.png",
+      "title": "Islamic Calendar — Hijri Date Adjustment Modal",
+      "category": "Islamic Tools",
+      "activity": ".MainActivity",
+      "via": "Calendar Settings -> Hijri Date Adjustment"
+    },
+    {
+      "id": 49,
+      "file": "screen_49.png",
+      "title": "99 Names of Allah — Detail (#1 Ar-Rahman)",
+      "category": "Islamic Tools",
+      "activity": ".MainActivity",
+      "via": "Allah Names -> Ar-Rahman"
+    },
+    {
+      "id": 50,
+      "file": "screen_50.png",
+      "title": "Duas — Saved Duas (Empty State)",
+      "category": "Islamic Tools",
+      "activity": ".MainActivity",
+      "via": "Dua -> top-right Bookmark"
+    }
+  ]
+}

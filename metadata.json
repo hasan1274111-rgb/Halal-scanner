@@ -1,0 +1,6 @@
+{
+  "name": "Halal Scanner: Barcode & ECode",
+  "description": "Scan food barcodes and ingredient labels for instant Halal, Mushbooh, or Haram verification, explore E-codes, manage Halal shopping lists, and use daily Islamic tools.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
